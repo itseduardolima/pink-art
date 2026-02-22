@@ -52,7 +52,7 @@ export function TestimonialsSection() {
       className="py-20 md:py-28 px-4 md:px-0 border-b-2 border-border"
     >
       <div className="max-w-7xl 2xl:max-w-[1480px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        {/* Esquerda: título + dots */}
+        {/* Esquerda: título + dots (desktop) / no mobile dots+setas vão na linha junto abaixo */}
         <div className="lg:col-span-5">
           <p className="text-sm font-bold uppercase tracking-widest text-primary mb-3">
             Depoimentos
@@ -60,7 +60,8 @@ export function TestimonialsSection() {
           <h2 className="text-3xl md:text-4xl font-black text-text-heading leading-tight mb-8">
             O que dizem sobre nós.
           </h2>
-          <div className="flex gap-2">
+          {/* Desktop: só os dots */}
+          <div className="hidden lg:flex gap-2">
             {testimonials.map((_, i) => (
               <button
                 key={i}
@@ -73,11 +74,45 @@ export function TestimonialsSection() {
               />
             ))}
           </div>
+          {/* Mobile: dots + setas na mesma linha, alinhados */}
+          <div className="flex justify-between lg:hidden items-center gap-4 mb-4">
+            <div className="flex gap-2">
+              {testimonials.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setActiveIndex(i)}
+                  aria-label={`Ver depoimento ${i + 1}`}
+                  className={`h-2.5 w-2.5 rounded-full transition-colors ${
+                    i === activeIndex ? "bg-primary scale-125" : "bg-zinc-300 hover:bg-zinc-400"
+                  }`}
+                />
+              ))}
+            </div>
+            <div className="flex flex-row gap-2">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Depoimento anterior"
+                className="w-10 h-10 rounded-full border-2 border-zinc-300 text-zinc-500 flex items-center justify-center hover:border-primary hover:text-primary transition-colors"
+              >
+                <CaretUp size={20} weight="bold" />
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Próximo depoimento"
+                className="w-10 h-10 rounded-full border-2 border-zinc-300 text-zinc-500 flex items-center justify-center hover:border-primary hover:text-primary transition-colors"
+              >
+                <CaretDown size={20} weight="bold" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Direita: cards empilhados (próximo por baixo) + setas */}
-        <div className="lg:col-span-7 relative flex items-center gap-4 overflow-visible">
-          <div className="flex-1 relative min-h-[340px] pt-10 overflow-visible">
+        {/* Direita: no mobile botões em cima em linha; no desktop botões ao lado */}
+        <div className="lg:col-span-7 relative flex flex-col-reverse lg:flex-row items-center gap-4 overflow-visible">
+          <div className="flex-1 w-full relative min-h-[340px] pt-10 overflow-visible">
             {/* Card por baixo (próximo) — margem à esquerda, aparece só a faixa de baixo */}
             <div
               className={`absolute left-6 md:left-8 right-0 top-8 ${cardClass} z-0 shadow-md overflow-hidden`}
@@ -112,7 +147,7 @@ export function TestimonialsSection() {
             </AnimatePresence>
           </div>
 
-          {/* Setas verticais */}
+          {/* Setas: só no desktop (ao lado dos cards); no mobile ficam em cima alinhadas aos dots */}
           <div className="hidden lg:flex flex-col gap-2 shrink-0">
             <button
               type="button"

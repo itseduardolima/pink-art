@@ -167,7 +167,7 @@ export function ProductsSection({ whatsappLink }: ProductsSectionProps) {
                 type="button"
                 onClick={() => scroll("left")}
                 aria-label="Produtos anteriores"
-                className="absolute left-0 -top-4 -translate-y-1/2 md:w-10 md:h-10 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center shadow-lg hover:bg-primary-dark transition-colors z-10"
+                className="absolute left-0 -top-4 -translate-y-1/2 w-10 h-10 rounded-full bg-primary text-white hidden md:flex items-center justify-center shadow-lg hover:bg-primary-dark transition-colors z-10"
               >
                 <CaretLeft size={20} weight="bold" />
               </button>
@@ -175,7 +175,7 @@ export function ProductsSection({ whatsappLink }: ProductsSectionProps) {
                 type="button"
                 onClick={() => scroll("right")}
                 aria-label="Próximos produtos"
-                className="absolute right-0 -top-4 -translate-y-1/2 md:w-10 md:h-10 w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center shadow-lg hover:bg-primary-dark transition-colors z-10"
+                className="absolute right-0 -top-4 -translate-y-1/2 w-10 h-10 rounded-full bg-primary text-white hidden md:flex items-center justify-center shadow-lg hover:bg-primary-dark transition-colors z-10"
               >
                 <CaretRight size={20} weight="bold" />
               </button>
@@ -191,7 +191,6 @@ export function ProductsSection({ whatsappLink }: ProductsSectionProps) {
               src="/images/3images.png"
               alt="Produtos Pink Art — cadernos personalizados, marcadores de foto e chaveiros"
               fill
-              
               className="object-cover"
               priority
             />

@@ -35,7 +35,7 @@ const items = [
 
 export function DiferenciaisSection() {
   return (
-    <section id="diferenciais" className="py-20 bg-surface px-6">
+    <section id="diferenciais" className="py-10 md:py-20 bg-surface px-6">
       <div className="max-w-7xl 2xl:max-w-[1480px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
         {items.map((item, i) => (
           <motion.div
